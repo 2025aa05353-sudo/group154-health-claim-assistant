@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+from pathlib import Path
 import pandas as pd
 import streamlit as st
 
@@ -24,6 +25,21 @@ st.set_page_config(
     page_icon="🩺",
     layout="wide",
 )
+
+
+def format_label(value: str | None) -> str:
+    if not value:
+        return "Not specified"
+    return str(value).replace("_", " ").title()
+
+
+def format_inr(amount) -> str:
+    if amount is None or amount == "":
+        return "Not specified"
+    try:
+        return f"₹{float(amount):,.0f}"
+    except (TypeError, ValueError):
+        return str(amount)
 
 
 @st.cache_resource
@@ -116,9 +132,53 @@ elif section == "3. Policy Details":
     df_policies = pd.DataFrame(policy_engine.policies)
     st.dataframe(df_policies, use_container_width=True)
 
-    if state.get("policy_record"):
-        st.subheader(f"Retrieved Policy: {state['policy_record']['policy_id']}")
-        st.json(state["policy_record"])
+    pol = state.get("policy_record")
+    if pol:
+        st.subheader(f"Active Policy Overview: {pol.get('policy_id', 'N/A')}")
+        st.markdown(f"**Plan Name:** {pol.get('plan_name', 'N/A')}")
+        m1, m2, m3 = st.columns(3)
+        m1.metric("Sum Insured", format_inr(pol.get("sum_insured")))
+        m2.metric("Initial Waiting", f"{pol.get('initial_waiting_days', 0)} days")
+        m3.metric("Non-Network Co-Pay", f"{pol.get('non_network_copay_pct', 0)}%")
+
+        st.markdown(
+            f"- **Policy Type:** {pol.get('policy_type', 'N/A')}  \n"
+            f"- **Synthetic Holder ID:** `{pol.get('synthetic_holder_id', 'N/A')}`  \n"
+            f"- **Coverage Period:** `{pol.get('start_date', 'N/A')}` to `{pol.get('end_date', 'N/A')}`  \n"
+            f"- **Linked Clause IDs:** `{', '.join(pol.get('linked_clauses', [])) or 'None'}`"
+        )
+
+        col_w, col_s, col_e = st.columns(3)
+        with col_w:
+            st.markdown("**Specific Waiting Periods**")
+            waiting = pol.get("specific_waiting_days", {})
+            if waiting:
+                df_wait = pd.DataFrame(
+                    [{"Condition / Rule": format_label(k), "Waiting Period": f"{v} days"} for k, v in waiting.items()]
+                )
+                st.dataframe(df_wait, use_container_width=True, hide_index=True)
+            else:
+                st.caption("None specified.")
+
+        with col_s:
+            st.markdown("**Sub-Limits**")
+            sub_limits = pol.get("sub_limits", {})
+            if sub_limits:
+                df_sub = pd.DataFrame(
+                    [{"Limit Item": format_label(k), "Cap": format_inr(v)} for k, v in sub_limits.items()]
+                )
+                st.dataframe(df_sub, use_container_width=True, hide_index=True)
+            else:
+                st.caption("None specified.")
+
+        with col_e:
+            st.markdown("**Excluded Categories**")
+            excluded = pol.get("excluded_categories", [])
+            if excluded:
+                for item in excluded:
+                    st.markdown(f"- {format_label(item)}")
+            else:
+                st.caption("None specified.")
     else:
         st.caption("No active policy retrieved in the current conversation yet.")
 
@@ -137,19 +197,74 @@ elif section == "4. Coverage Assessment":
 elif section == "5. Missing Documents":
     st.title("Missing Documents Checklist")
     st.write(f"**Treatment Category:** `{state.get('treatment_category') or 'Not determined'}`")
-    col_a, col_b = st.columns(2)
-    with col_a:
-        st.subheader("Required Documents")
-        st.write(state.get("required_documents") or ["None yet"])
-    with col_b:
-        st.subheader("Submitted Documents")
-        st.write(state.get("submitted_docs") or ["None reported"])
 
-    st.subheader("Pending / Missing Documents")
-    st.warning(", ".join(state.get("missing_documents", [])) or "No missing documents identified yet.")
+    required_docs = state.get("required_documents") or []
+    submitted_docs = state.get("submitted_docs") or []
+    missing_docs = state.get("missing_documents") or []
+
+    m1, m2, m3 = st.columns(3)
+    m1.metric("Required", len(required_docs))
+    m2.metric("Submitted", len(submitted_docs))
+    m3.metric("Pending / Missing", len(missing_docs))
+
+    if required_docs:
+        rows = []
+        for doc_name in required_docs:
+            is_submitted = doc_name in submitted_docs
+            rows.append({
+                "Document": format_label(doc_name),
+                "Document Code": doc_name,
+                "Status": "Submitted" if is_submitted else "Missing",
+            })
+        st.dataframe(pd.DataFrame(rows), use_container_width=True, hide_index=True)
+    else:
+        st.caption("No required documents determined yet. Provide a policy and treatment details in the chat.")
+
+    if missing_docs:
+        st.warning("Still needed: " + ", ".join(format_label(d) for d in missing_docs))
+    elif required_docs:
+        st.success("All required documents for this category have been reported.")
 
 elif section == "6. Claim Summary":
     st.title("Structured Claim Assessment Summary")
+
+    s1, s2, s3 = st.columns(3)
+    s1.metric("Policy ID", state.get("policy_id") or "Pending")
+    s2.metric("Treatment", format_label(state.get("treatment_type")))
+    s3.metric("Claimed Expense", format_inr(state.get("expense_amount")))
+    st.markdown(f"**Coverage Status:** `{state.get('coverage_status') or 'UNDETERMINED'}`")
+
+    summary_rows = [
+        {"Field": "Policy ID", "Value": state.get("policy_id") or "Not provided"},
+        {"Field": "Treatment Type", "Value": format_label(state.get("treatment_type"))},
+        {"Field": "Treatment Category", "Value": format_label(state.get("treatment_category"))},
+        {"Field": "Hospitalization Type", "Value": format_label(state.get("hospitalization_type"))},
+        {"Field": "Treatment Date", "Value": state.get("treatment_date") or "Not provided"},
+        {"Field": "Hospital Type", "Value": format_label(state.get("hospital_type"))},
+        {"Field": "Claimed Expense", "Value": format_inr(state.get("expense_amount"))},
+        {"Field": "Coverage Status", "Value": state.get("coverage_status") or "UNDETERMINED"},
+        {"Field": "Cited Clause IDs", "Value": ", ".join(state.get("cited_clause_ids") or []) or "None"},
+        {"Field": "Missing Documents", "Value": ", ".join(format_label(d) for d in (state.get("missing_documents") or [])) or "None"},
+    ]
+    st.dataframe(pd.DataFrame(summary_rows), use_container_width=True, hide_index=True)
+
+    missing_list = state.get("missing_documents") or []
+    if missing_list:
+        st.markdown("**Missing Documents (Full List)**")
+        for doc_item in missing_list:
+            st.markdown(f"- {format_label(doc_item)} (`{doc_item}`)")
+
+    reg = state.get("registration_result")
+    if reg:
+        st.subheader("Latest Mock Registration Result")
+        if isinstance(reg, dict):
+            for k, v in reg.items():
+                st.markdown(f"- **{format_label(k)}:** `{v}`")
+        else:
+            st.write(reg)
+
+    st.caption("Synthetic data & mock backend only. Never a guarantee of claim approval.")
+
     summary_payload = {
         "policy_id": state.get("policy_id"),
         "treatment_type": state.get("treatment_type"),
@@ -164,7 +279,6 @@ elif section == "6. Claim Summary":
         "registration_result": state.get("registration_result"),
         "disclaimer": "Synthetic data & mock backend only. Never a guarantee of claim approval.",
     }
-    st.json(summary_payload)
     st.download_button(
         label="Download Claim Summary (JSON)",
         data=json.dumps(summary_payload, indent=2),
@@ -175,7 +289,7 @@ elif section == "6. Claim Summary":
     st.subheader("Registered Mock Claims (SQLite)")
     claims = mock_backend.list_registered_claims()
     if claims:
-        st.dataframe(pd.DataFrame(claims), use_container_width=True)
+        st.dataframe(pd.DataFrame(claims), use_container_width=True, hide_index=True)
     else:
         st.caption("No mock claims registered yet.")
 
@@ -188,8 +302,23 @@ elif section == "7. Testing / Evaluation Dashboard":
         "multi-turn context & correction handling, mock claim registration, and error handling."
     )
     st.code("pytest -v", language="powershell")
-    st.write("**Current Session Turn Count:**", state.get("turn_count", 0))
-    st.write("**Last Errors:**", state.get("last_errors", []))
+
+    t1, t2 = st.columns(2)
+    t1.metric("Current Session Turn Count", state.get("turn_count", 0))
+    t2.metric("Recorded Session Errors", len(state.get("last_errors") or []))
+
+    last_errors = state.get("last_errors") or []
+    st.markdown("**Last Session Errors**")
+    if last_errors:
+        for err in last_errors:
+            st.error(str(err))
+    else:
+        st.success("No errors recorded in the current session.")
+
+    pytest_log_path = Path("docs/pytest_output.txt")
+    if pytest_log_path.exists():
+        with st.expander("View Saved Pytest Output (docs/pytest_output.txt)"):
+            st.code(pytest_log_path.read_text(encoding="utf-8"), language="text")
 
 elif section == "8. About the Project":
     st.title("About Group 154 – Health Insurance Claim Assistant")

@@ -140,7 +140,7 @@ def extract_policy_id(text: str) -> Dict[str, Any]:
     )
     if malformed:
         token = malformed.group(1).upper()
-        if token not in {"IS", "NO", "ID", "NUMBER", "MY", "FOR", "AT", "ON", "THE", "A", "AN"}:
+        if token not in {"IS", "NO", "ID", "NUMBER", "MY", "FOR", "AT", "ON", "THE", "A", "AN", "COPY", "DOCUMENT", "SCHEDULE", "DETAILS", "INFO", "TERMS"}:
             if not re.fullmatch(r"POL-\d{4}", token):
                 return {"policy_id": None, "invalid_policy_id": token}
 
