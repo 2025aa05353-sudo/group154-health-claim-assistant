@@ -113,15 +113,60 @@ if section == "1. Home / Project Overview":
 elif section == "2. Conversational Claim Assistant":
     st.title("Conversational Claim Assistant")
     st.info(
-        "Try multi-entity input or mid-conversation corrections, e.g.:\n"
-        "- *'My policy is POL-1001, I had cataract surgery on 2026-10-12 at a network hospital for ₹45,000.'*\n"
-        "- *'Actually, my treatment date was 2026-11-15.'*"
+        "**End-to-End Test Sequence (click Reset Conversation first):**\n"
+        "1. *'My policy is POL-1001, I had cataract surgery on 2026-10-12 at a network hospital for ?45,000.'*\n"
+        "2. *'Actually, my treatment date was 2026-11-15.'*\n"
+        "3. *'I already have the policy copy and payment receipts.'*\n"
+        "4. *'yes'* (confirms mock claim registration in SQLite)"
     )
+    with st.expander("More Test Prompts for Evaluators (click Reset Conversation between scenarios)"):
+        st.markdown(
+            "- **Multi-Turn Slot Filling:**  \n"
+            "  - Turn 1: *'I need to check claim coverage for dengue hospitalization under POL-1001.'*  \n"
+            "  - Turn 2: *'Admitted on 2026-08-10 at a network hospital with a bill of ?65,000.'*\n"
+            "- **Excluded Category Check:**  \n"
+            "  - *'Under policy POL-1001, I had a cosmetic procedure on 2026-06-01 for ?30,000.'*\n"
+            "- **Invalid Input & Negative Expense Guardrails:**  \n"
+            "  - *'Policy number is INVALID123, cataract surgery on 2026-07-01 for -5000 rupees.'*\n"
+            "- **Out-of-Scope Query Handling:**  \n"
+            "  - *'Can you write a Python sorting script or check the weather today?'*"
+        )
 
     for msg in state["history"]:
         with st.chat_message(msg["role"]):
             st.markdown(msg["content"])
 
+    st.markdown(
+        """
+        <style>
+        div[data-testid="stChatInput"] {
+            border: 2px solid #0ea5e9 !important;
+            border-radius: 14px !important;
+            box-shadow: 0 0 0 4px rgba(14, 165, 233, 0.16), 0 6px 18px rgba(15, 23, 42, 0.08) !important;
+            background-color: #f0f9ff !important;
+            transition: all 0.2s ease-in-out;
+        }
+        div[data-testid="stChatInput"]:focus-within {
+            border-color: #0284c7 !important;
+            box-shadow: 0 0 0 5px rgba(2, 132, 199, 0.24), 0 8px 22px rgba(2, 132, 199, 0.14) !important;
+            background-color: #ffffff !important;
+        }
+        div[data-testid="stChatInput"] textarea::placeholder {
+            color: #0f172a !important;
+            opacity: 0.78 !important;
+            font-weight: 500;
+        }
+        .claim-input-cue {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: #0369a1;
+            margin-bottom: 0.35rem;
+        }
+        </style>
+        <div class="claim-input-cue">?? Type your claim message, date/document update, or <code>yes</code> below and press Enter:</div>
+        """,
+        unsafe_allow_html=True,
+    )
     user_input = st.chat_input("Enter your policy number, treatment details, correction, or 'yes' to confirm mock registration...")
     if user_input:
         st.session_state.claim_state = dialogue_manager.handle_turn(state, user_input)
