@@ -1,0 +1,19 @@
+{
+  "clauses": [
+    {"clause_id": "CL-01", "title": "Initial Waiting Period", "text": "Claims for non-accidental illnesses within the policy's initial waiting period from policy start date are subject to waiting period rules; claims on or after completion clear initial waiting."},
+    {"clause_id": "CL-02", "title": "Cataract Procedure Waiting & Sub-Limit", "text": "Cataract surgery is evaluated against the policy's specific cataract waiting period and per-eye sub-limit; amounts above the sub-limit are not payable under base coverage."},
+    {"clause_id": "CL-03", "title": "Joint / Orthopedic Replacement Rule", "text": "Joint and orthopedic replacement procedures are evaluated against specific waiting periods and sub-limits; treatments prior to waiting period completion are excluded."},
+    {"clause_id": "CL-04", "title": "Inpatient Hospitalization Coverage", "text": "Medically necessary inpatient hospitalization (such as dengue, viral fever, or acute admission) is covered up to sum insured and room-rent limits once active and past waiting periods."},
+    {"clause_id": "CL-05", "title": "General Exclusions (Cosmetic & Standalone OPD)", "text": "Cosmetic or aesthetic procedures, elective enhancement, wellness/spa packages, and standalone non-hospitalized OPD consultations are excluded under sample policy rules."},
+    {"clause_id": "CL-06", "title": "Sub-Limit & Cap Condition", "text": "Expenses exceeding applicable procedure or room sub-limits are conditionally covered only up to the specified cap; final settlement is subject to claim verification."},
+    {"clause_id": "CL-07", "title": "Non-Network Hospital Co-Payment", "text": "Hospitalization or treatment at a non-network facility applies the policy's co-payment percentage on admissible expenses."},
+    {"clause_id": "CL-08", "title": "Policy Validity & Claim Documentation", "text": "Treatment must occur within the policy validity dates and required supporting documents must be provided for claim registration."}
+  ],
+  "document_rules": {
+    "hospitalization": ["policy_copy", "hospital_discharge_summary", "itemized_hospital_bill", "payment_receipts", "doctor_admission_note"],
+    "orthopedic": ["policy_copy", "hospital_discharge_summary", "itemized_hospital_bill", "payment_receipts", "orthopedic_surgeon_report"],
+    "daycare_surgery": ["policy_copy", "daycare_discharge_summary", "itemized_hospital_bill", "payment_receipts", "surgeon_prescription"],
+    "cosmetic_dental": ["policy_copy", "doctor_consultation_note", "itemized_bill_and_receipts"],
+    "opd_diagnostic": ["policy_copy", "doctor_consultation_note", "diagnostic_bill_and_receipts"]
+  }
+}

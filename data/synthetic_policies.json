@@ -1,0 +1,363 @@
+{
+  "policies": [
+    {
+      "policy_id": "POL-1001",
+      "plan_name": "CareShield Silver Individual",
+      "policy_type": "Individual",
+      "synthetic_holder_id": "SYN-MEM-001",
+      "start_date": "2026-01-01",
+      "end_date": "2026-12-31",
+      "sum_insured": 500000,
+      "initial_waiting_days": 30,
+      "specific_waiting_days": {
+        "cataract": 0,
+        "joint_replacement": 730,
+        "default": 365
+      },
+      "sub_limits": {
+        "cataract_per_eye": 40000,
+        "room_rent_per_day": 5000
+      },
+      "non_network_copay_pct": 0,
+      "excluded_categories": [
+        "cosmetic_dental",
+        "opd_diagnostic"
+      ],
+      "clause_ids": [
+        "CL-01",
+        "CL-02",
+        "CL-03",
+        "CL-06",
+        "CL-08"
+      ]
+    },
+    {
+      "policy_id": "POL-1002",
+      "plan_name": "HealthGuard Family Floater",
+      "policy_type": "Family Floater",
+      "synthetic_holder_id": "SYN-MEM-002",
+      "start_date": "2026-01-01",
+      "end_date": "2026-12-31",
+      "sum_insured": 1000000,
+      "initial_waiting_days": 30,
+      "specific_waiting_days": {
+        "cataract": 365,
+        "joint_replacement": 365,
+        "default": 365
+      },
+      "sub_limits": {
+        "room_rent_per_day": 7500
+      },
+      "non_network_copay_pct": 10,
+      "excluded_categories": [
+        "cosmetic_dental",
+        "opd_diagnostic"
+      ],
+      "clause_ids": [
+        "CL-01",
+        "CL-04",
+        "CL-07",
+        "CL-08"
+      ]
+    },
+    {
+      "policy_id": "POL-1003",
+      "plan_name": "MediPrime Gold Plus",
+      "policy_type": "Individual",
+      "synthetic_holder_id": "SYN-MEM-003",
+      "start_date": "2026-03-01",
+      "end_date": "2027-12-31",
+      "sum_insured": 800000,
+      "initial_waiting_days": 30,
+      "specific_waiting_days": {
+        "cataract": 365,
+        "joint_replacement": 365,
+        "default": 365
+      },
+      "sub_limits": {
+        "joint_replacement": 150000,
+        "room_rent_per_day": 6000
+      },
+      "non_network_copay_pct": 0,
+      "excluded_categories": [
+        "cosmetic_dental",
+        "opd_diagnostic"
+      ],
+      "clause_ids": [
+        "CL-01",
+        "CL-03",
+        "CL-05",
+        "CL-06",
+        "CL-08"
+      ]
+    },
+    {
+      "policy_id": "POL-1004",
+      "plan_name": "EssentialCare Basic",
+      "policy_type": "Individual",
+      "synthetic_holder_id": "SYN-MEM-004",
+      "start_date": "2026-01-01",
+      "end_date": "2026-12-31",
+      "sum_insured": 300000,
+      "initial_waiting_days": 60,
+      "specific_waiting_days": {
+        "cataract": 730,
+        "joint_replacement": 730,
+        "default": 730
+      },
+      "sub_limits": {
+        "daycare_cap": 35000,
+        "room_rent_per_day": 3000
+      },
+      "non_network_copay_pct": 0,
+      "excluded_categories": [
+        "cosmetic_dental",
+        "opd_diagnostic"
+      ],
+      "clause_ids": [
+        "CL-02",
+        "CL-05",
+        "CL-06",
+        "CL-08"
+      ]
+    },
+    {
+      "policy_id": "POL-1005",
+      "plan_name": "WellBeing Corporate Group",
+      "policy_type": "Group Health",
+      "synthetic_holder_id": "SYN-MEM-005",
+      "start_date": "2026-01-01",
+      "end_date": "2026-12-31",
+      "sum_insured": 750000,
+      "initial_waiting_days": 0,
+      "specific_waiting_days": {
+        "cataract": 0,
+        "joint_replacement": 0,
+        "default": 0
+      },
+      "sub_limits": {
+        "room_rent_per_day": 6000
+      },
+      "non_network_copay_pct": 0,
+      "excluded_categories": [
+        "cosmetic_dental",
+        "opd_diagnostic"
+      ],
+      "clause_ids": [
+        "CL-04",
+        "CL-05",
+        "CL-06",
+        "CL-08"
+      ]
+    },
+    {
+      "policy_id": "POL-1006",
+      "plan_name": "SeniorSecure Care",
+      "policy_type": "Senior Citizen",
+      "synthetic_holder_id": "SYN-MEM-006",
+      "start_date": "2026-01-01",
+      "end_date": "2026-12-31",
+      "sum_insured": 500000,
+      "initial_waiting_days": 30,
+      "specific_waiting_days": {
+        "cataract": 365,
+        "joint_replacement": 730,
+        "default": 365
+      },
+      "sub_limits": {
+        "cataract_per_eye": 50000,
+        "room_rent_per_day": 5000
+      },
+      "non_network_copay_pct": 15,
+      "excluded_categories": [
+        "cosmetic_dental",
+        "opd_diagnostic"
+      ],
+      "clause_ids": [
+        "CL-01",
+        "CL-02",
+        "CL-07",
+        "CL-08"
+      ]
+    },
+    {
+      "policy_id": "POL-1007",
+      "plan_name": "FlexiShield Plus",
+      "policy_type": "Family Floater",
+      "synthetic_holder_id": "SYN-MEM-007",
+      "start_date": "2026-06-01",
+      "end_date": "2027-05-31",
+      "sum_insured": 600000,
+      "initial_waiting_days": 30,
+      "specific_waiting_days": {
+        "cataract": 730,
+        "joint_replacement": 730,
+        "default": 730
+      },
+      "sub_limits": {
+        "room_rent_per_day": 6000
+      },
+      "non_network_copay_pct": 0,
+      "excluded_categories": [
+        "cosmetic_dental",
+        "opd_diagnostic"
+      ],
+      "clause_ids": [
+        "CL-01",
+        "CL-04",
+        "CL-05",
+        "CL-08"
+      ]
+    },
+    {
+      "policy_id": "POL-1008",
+      "plan_name": "OrthoCare Guard",
+      "policy_type": "Individual",
+      "synthetic_holder_id": "SYN-MEM-008",
+      "start_date": "2026-01-01",
+      "end_date": "2026-12-31",
+      "sum_insured": 700000,
+      "initial_waiting_days": 30,
+      "specific_waiting_days": {
+        "cataract": 730,
+        "joint_replacement": 365,
+        "default": 365
+      },
+      "sub_limits": {
+        "joint_replacement": 180000,
+        "room_rent_per_day": 6000
+      },
+      "non_network_copay_pct": 10,
+      "excluded_categories": [
+        "cosmetic_dental",
+        "opd_diagnostic"
+      ],
+      "clause_ids": [
+        "CL-01",
+        "CL-03",
+        "CL-07",
+        "CL-08"
+      ]
+    },
+    {
+      "policy_id": "POL-1009",
+      "plan_name": "DayCare & Hospital Cover",
+      "policy_type": "Individual",
+      "synthetic_holder_id": "SYN-MEM-009",
+      "start_date": "2026-01-01",
+      "end_date": "2026-12-31",
+      "sum_insured": 400000,
+      "initial_waiting_days": 30,
+      "specific_waiting_days": {
+        "cataract": 365,
+        "joint_replacement": 730,
+        "default": 365
+      },
+      "sub_limits": {
+        "cataract_per_eye": 45000,
+        "room_rent_per_day": 4000
+      },
+      "non_network_copay_pct": 0,
+      "excluded_categories": [
+        "cosmetic_dental",
+        "opd_diagnostic"
+      ],
+      "clause_ids": [
+        "CL-01",
+        "CL-02",
+        "CL-05",
+        "CL-08"
+      ]
+    },
+    {
+      "policy_id": "POL-1010",
+      "plan_name": "MetroShield Premier",
+      "policy_type": "Family Floater",
+      "synthetic_holder_id": "SYN-MEM-010",
+      "start_date": "2026-01-01",
+      "end_date": "2026-12-31",
+      "sum_insured": 1500000,
+      "initial_waiting_days": 30,
+      "specific_waiting_days": {
+        "cataract": 365,
+        "joint_replacement": 365,
+        "default": 730
+      },
+      "sub_limits": {
+        "room_rent_per_day": 8000
+      },
+      "non_network_copay_pct": 0,
+      "excluded_categories": [
+        "cosmetic_dental",
+        "opd_diagnostic"
+      ],
+      "clause_ids": [
+        "CL-01",
+        "CL-04",
+        "CL-06",
+        "CL-08"
+      ]
+    },
+    {
+      "policy_id": "POL-1011",
+      "plan_name": "GuardLite Saver",
+      "policy_type": "Individual",
+      "synthetic_holder_id": "SYN-MEM-011",
+      "start_date": "2026-01-01",
+      "end_date": "2026-12-31",
+      "sum_insured": 250000,
+      "initial_waiting_days": 45,
+      "specific_waiting_days": {
+        "cataract": 730,
+        "joint_replacement": 730,
+        "default": 730
+      },
+      "sub_limits": {
+        "room_rent_per_day": 3500
+      },
+      "non_network_copay_pct": 20,
+      "excluded_categories": [
+        "cosmetic_dental",
+        "opd_diagnostic"
+      ],
+      "clause_ids": [
+        "CL-04",
+        "CL-05",
+        "CL-07",
+        "CL-08"
+      ]
+    },
+    {
+      "policy_id": "POL-1012",
+      "plan_name": "UniCare Comprehensive",
+      "policy_type": "Family Floater",
+      "synthetic_holder_id": "SYN-MEM-012",
+      "start_date": "2026-02-01",
+      "end_date": "2027-01-31",
+      "sum_insured": 1200000,
+      "initial_waiting_days": 30,
+      "specific_waiting_days": {
+        "cataract": 365,
+        "joint_replacement": 365,
+        "default": 365
+      },
+      "sub_limits": {
+        "cataract_per_eye": 55000,
+        "joint_replacement": 160000,
+        "room_rent_per_day": 7000
+      },
+      "non_network_copay_pct": 10,
+      "excluded_categories": [
+        "cosmetic_dental",
+        "opd_diagnostic"
+      ],
+      "clause_ids": [
+        "CL-01",
+        "CL-02",
+        "CL-03",
+        "CL-07",
+        "CL-08"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+group154-health-claim-assistant/
+├── .gitignore
+├── .env.example
+├── README.md
+├── requirements.txt
+├── app.py
+├── data/
+│   ├── synthetic_policies.json
+│   ├── policy_clauses.json
+│   └── claims_mock.db          # Generated locally when mock claims are registered
+├── docs/
+│   ├── phase2_problem_and_use_cases.md
+│   ├── phase3_architecture_and_data.md
+│   └── phase4_stack_and_structure.md
+├── src/
+│   ├── __init__.py
+│   ├── nlu_extractor.py
+│   ├── dialogue_manager.py
+│   ├── policy_engine.py
+│   ├── doc_checklist.py
+│   └── mock_backend.py
+└── tests/
+    ├── __init__.py
+    └── test_claim_assistant.py

@@ -1,0 +1,30 @@
++-------------------------------------------------------------------+
+|                     Streamlit Web Interface                       |
+|  Home | Claim Assistant | Policy Details | Coverage Assessment |  |
+|  Missing Docs | Claim Summary | Testing/Eval | About Project      |
++---------------------------------+---------------------------------+
+                                  | User message / correction / click
+                                  v
++-------------------------------------------------------------------+
+|                  Dialogue Manager & State Store                   |
+|  - Session State (policy_id, treatment slots, history, pending)   |
+|  - Correction Detector & Dependent Re-validator                 |
+|  - Confirmation Gate before Mock Claim Registration               |
++--------+-------------------------+-------------------------+-----+
+         |                         |                         |
+         v                         v                         v
++-----------------+     +---------------------+     +-----------------+
+| NLU & Extractor |     | Policy & Clause     |     | Mock Backend    |
+| - Intent & slot |     | Retriever & Engine  |     | Service         |
+|   extraction    |     | - Policy lookup     |     | - Lookup check  |
+| - Date/amount/  |     | - Clause matching   |     | - Simulated     |
+|   doc parsing   |     | - Status & limits   |     |   claim write   |
++--------+--------+     +----------+----------+     +--------+--------+
+         |                         |                         |
+         +------------+------------+                         |
+                      |                                      |
+                      v                                      v
+       +------------------------------+      +---------------------------+
+       | Synthetic Policy & Clause DB |      | Mock Claims Register      |
+       | (JSON / SQLite / DataFrames) |      | (In-memory / SQLite)      |
+       +------------------------------+      +---------------------------+
